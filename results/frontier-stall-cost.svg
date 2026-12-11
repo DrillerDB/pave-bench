@@ -75,28 +75,30 @@
 <text x="482.9" y="108.2" font-size="10.5" font-weight="700" fill="#6b7c8f">14</text>
 <circle cx="440.2" cy="117.4" r="4.5" fill="#6b7c8f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="448.2" y="111.4" font-size="10.5" font-weight="700" fill="#6b7c8f">15</text>
+<circle cx="431.7" cy="123.7" r="4.5" fill="#6b7c8f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="439.7" y="117.7" font-size="10.5" font-weight="700" fill="#6b7c8f">16</text>
 <circle cx="500.4" cy="136.8" r="4.5" fill="#6b7c8f" stroke="#ffffff" stroke-width="1.5"/>
-<text x="508.4" y="130.8" font-size="10.5" font-weight="700" fill="#6b7c8f">16</text>
+<text x="508.4" y="130.8" font-size="10.5" font-weight="700" fill="#6b7c8f">17</text>
 <circle cx="351.8" cy="142.2" r="4.5" fill="#6b7c8f" stroke="#ffffff" stroke-width="1.5"/>
-<text x="359.8" y="136.2" font-size="10.5" font-weight="700" fill="#6b7c8f">17</text>
+<text x="359.8" y="136.2" font-size="10.5" font-weight="700" fill="#6b7c8f">18</text>
 <circle cx="417.9" cy="151.3" r="4.5" fill="#6b7c8f" stroke="#ffffff" stroke-width="1.5"/>
-<text x="425.9" y="145.3" font-size="10.5" font-weight="700" fill="#6b7c8f">18</text>
+<text x="425.9" y="145.3" font-size="10.5" font-weight="700" fill="#6b7c8f">19</text>
 <circle cx="344.6" cy="187.8" r="4.5" fill="#6b7c8f" stroke="#ffffff" stroke-width="1.5"/>
-<text x="352.6" y="181.8" font-size="10.5" font-weight="700" fill="#6b7c8f">19</text>
+<text x="352.6" y="181.8" font-size="10.5" font-weight="700" fill="#6b7c8f">20</text>
 <circle cx="382.0" cy="241.7" r="4.5" fill="#6b7c8f" stroke="#ffffff" stroke-width="1.5"/>
-<text x="390.0" y="235.7" font-size="10.5" font-weight="700" fill="#6b7c8f">20</text>
+<text x="390.0" y="235.7" font-size="10.5" font-weight="700" fill="#6b7c8f">21</text>
 <circle cx="347.9" cy="249.5" r="4.5" fill="#6b7c8f" stroke="#ffffff" stroke-width="1.5"/>
-<text x="355.9" y="243.5" font-size="10.5" font-weight="700" fill="#6b7c8f">21</text>
+<text x="355.9" y="243.5" font-size="10.5" font-weight="700" fill="#6b7c8f">22</text>
 <circle cx="282.5" cy="322.6" r="6" fill="#d08a00" stroke="#ffffff" stroke-width="1.5"/>
-<text x="290.5" y="316.6" font-size="10.5" font-weight="700" fill="#d08a00">22</text>
+<text x="290.5" y="316.6" font-size="10.5" font-weight="700" fill="#d08a00">23</text>
 <circle cx="294.7" cy="329.6" r="4.5" fill="#6b7c8f" stroke="#ffffff" stroke-width="1.5"/>
-<text x="302.7" y="323.6" font-size="10.5" font-weight="700" fill="#6b7c8f">23</text>
+<text x="302.7" y="323.6" font-size="10.5" font-weight="700" fill="#6b7c8f">24</text>
 <circle cx="99.6" cy="340.2" r="6" fill="#d08a00" stroke="#ffffff" stroke-width="1.5"/>
-<text x="107.6" y="334.2" font-size="10.5" font-weight="700" fill="#d08a00">24</text>
+<text x="107.6" y="334.2" font-size="10.5" font-weight="700" fill="#d08a00">25</text>
 <circle cx="107.0" cy="355.1" r="4.5" fill="#6b7c8f" stroke="#ffffff" stroke-width="1.5"/>
-<text x="115.0" y="349.1" font-size="10.5" font-weight="700" fill="#6b7c8f">25</text>
+<text x="115.0" y="349.1" font-size="10.5" font-weight="700" fill="#6b7c8f">26</text>
 <circle cx="105.1" cy="361.8" r="4.5" fill="#6b7c8f" stroke="#ffffff" stroke-width="1.5"/>
-<text x="113.1" y="355.8" font-size="10.5" font-weight="700" fill="#6b7c8f">26</text>
+<text x="113.1" y="355.8" font-size="10.5" font-weight="700" fill="#6b7c8f">27</text>
 <text x="548" y="50" font-size="11" font-weight="700" fill="#1b1f22">Systems (best first)</text>
 <text x="548" y="68" font-size="10.5" fill="#a86f00" font-weight="700">1. Gemini 4 Argon, grid, 1 retry</text>
 <text x="548" y="83" font-size="10.5" fill="#a86f00" font-weight="700">2. Gemini 4 Argon, 0-1000 grid</text>
@@ -113,16 +115,17 @@
 <text x="548" y="248" font-size="10.5" fill="#a86f00" font-weight="700">13. Gemini 4 Carbon, 0-1000 grid</text>
 <text x="548" y="263" font-size="10.5" fill="#3d464c" font-weight="400">14. Claude Fable 5.1, image at 1568 px</text>
 <text x="548" y="278" font-size="10.5" fill="#3d464c" font-weight="400">15. GPT-6.2 Astra, Fast tier</text>
-<text x="548" y="293" font-size="10.5" fill="#3d464c" font-weight="400">16. GPT-6.2 Astra, Ultrafast tier</text>
-<text x="548" y="308" font-size="10.5" fill="#3d464c" font-weight="400">17. GPT-6.2 Sol, Fast tier</text>
-<text x="548" y="323" font-size="10.5" fill="#3d464c" font-weight="400">18. GPT-6.2 Sol, Ultrafast tier</text>
-<text x="548" y="338" font-size="10.5" fill="#3d464c" font-weight="400">19. GPT-6 Sol</text>
-<text x="548" y="353" font-size="10.5" fill="#3d464c" font-weight="400">20. Claude Opus 5.5</text>
-<text x="548" y="368" font-size="10.5" fill="#3d464c" font-weight="400">21. Claude Opus 5.5, image at 1568 px</text>
-<text x="548" y="383" font-size="10.5" fill="#a86f00" font-weight="700">22. Claude Sonnet 5.5, image at 1568 px</text>
-<text x="548" y="398" font-size="10.5" fill="#3d464c" font-weight="400">23. Claude Sonnet 5.5</text>
-<text x="548" y="413" font-size="10.5" fill="#a86f00" font-weight="700">24. Claude Haiku 5.5, image at 1568 px</text>
-<text x="548" y="428" font-size="10.5" fill="#3d464c" font-weight="400">25. Claude Haiku 5.5</text>
-<text x="548" y="443" font-size="10.5" fill="#3d464c" font-weight="400">26. GPT-6 Luna</text>
-<text x="548" y="466" font-size="10" fill="#5a6166">Gold = on the frontier</text>
+<text x="548" y="293" font-size="10.5" fill="#3d464c" font-weight="400">16. GPT-6.3 Astra, Fast tier</text>
+<text x="548" y="308" font-size="10.5" fill="#3d464c" font-weight="400">17. GPT-6.2 Astra, Ultrafast tier</text>
+<text x="548" y="323" font-size="10.5" fill="#3d464c" font-weight="400">18. GPT-6.2 Sol, Fast tier</text>
+<text x="548" y="338" font-size="10.5" fill="#3d464c" font-weight="400">19. GPT-6.2 Sol, Ultrafast tier</text>
+<text x="548" y="353" font-size="10.5" fill="#3d464c" font-weight="400">20. GPT-6 Sol</text>
+<text x="548" y="368" font-size="10.5" fill="#3d464c" font-weight="400">21. Claude Opus 5.5</text>
+<text x="548" y="383" font-size="10.5" fill="#3d464c" font-weight="400">22. Claude Opus 5.5, image at 1568 px</text>
+<text x="548" y="398" font-size="10.5" fill="#a86f00" font-weight="700">23. Claude Sonnet 5.5, image at 1568 px</text>
+<text x="548" y="413" font-size="10.5" fill="#3d464c" font-weight="400">24. Claude Sonnet 5.5</text>
+<text x="548" y="428" font-size="10.5" fill="#a86f00" font-weight="700">25. Claude Haiku 5.5, image at 1568 px</text>
+<text x="548" y="443" font-size="10.5" fill="#3d464c" font-weight="400">26. Claude Haiku 5.5</text>
+<text x="548" y="458" font-size="10.5" fill="#3d464c" font-weight="400">27. GPT-6 Luna</text>
+<text x="548" y="481" font-size="10" fill="#5a6166">Gold = on the frontier</text>
 </svg>
