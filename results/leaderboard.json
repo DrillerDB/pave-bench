@@ -466,6 +466,26 @@
     "excluded": false
    },
    {
+    "system": "GPT-6.3 Astra, Fast tier",
+    "provider": "OpenAI",
+    "notes": "All three jobs on the Fast tier (service_tier priority; requested and returned tier recorded per call); same prompt and reasoning effort as GPT-6 Astra. GPT-6.3 Astra has no Ultrafast tier, so Fast is its fastest setup. Price $16/$80 per MTok ($0.80 cached input), twice the standard $8/$40 (OpenAI pricing page, 2026-12-11). Run 2026-12-11.",
+    "frontierExclude": [],
+    "frontierNote": "",
+    "accuracy": 0.8186323919,
+    "passRate": 0.5,
+    "attempts": 12,
+    "lots": 4,
+    "valid": 0.9166666666666666,
+    "appValid": 0.916667,
+    "medianAreaDelta": 0.0296938675,
+    "p90AreaDelta": 0.09919885855607967,
+    "cutoutRecovery": 0.8053104156,
+    "p50": 34949.5,
+    "p95": 42544.0,
+    "cost": 0.296981,
+    "excluded": false
+   },
+   {
     "system": "Gemini 4 Hydrogen, 0-1000 grid",
     "provider": "Google",
     "notes": "Same request as the Gemini 4 Argon 0-1000 grid row (prompt built for a 1000x1000 frame; answer scaled to pixels). Price $1.50/$7.50 per MTok, thinking billed as output (Google AI Studio pricing page, 2026-11-13). Run 2026-11-12.",
@@ -1027,6 +1047,25 @@
     "excluded": false
    },
    {
+    "system": "GPT-6.3 Astra, Fast tier",
+    "provider": "OpenAI",
+    "notes": "All three jobs on the Fast tier (service_tier priority; requested and returned tier recorded per call); same prompt and reasoning effort as GPT-6 Astra. GPT-6.3 Astra has no Ultrafast tier, so Fast is its fastest setup. Price $16/$80 per MTok ($0.80 cached input), twice the standard $8/$40 (OpenAI pricing page, 2026-12-11). Run 2026-12-11.",
+    "frontierExclude": [],
+    "frontierNote": "",
+    "accuracy": 0.770119713097,
+    "passRate": 0.4666666666666667,
+    "attempts": 15,
+    "lots": 5,
+    "meanErr": 0.229880286903,
+    "medianErr": 0.150684931507,
+    "p90Err": 1.0,
+    "appValid": 1.0,
+    "p50": 12583.0,
+    "p95": 19799.0,
+    "cost": 0.174573,
+    "excluded": false
+   },
+   {
     "system": "Gemini 4 Hydrogen, 0-1000 grid",
     "provider": "Google",
     "notes": "Same request as the Gemini 4 Argon 0-1000 grid row (prompt built for a 1000x1000 frame; answer scaled to pixels). Price $1.50/$7.50 per MTok, thinking billed as output (Google AI Studio pricing page, 2026-11-13). Run 2026-11-12.",
@@ -1152,6 +1191,21 @@
     "excluded": false,
     "frontierNote": "",
     "notes": "All three jobs on the Ultrafast tier (service_tier ultrafast; requested and returned tier recorded per call); same prompt and reasoning effort as GPT-6 Astra. Cost at the list price $12/$60 per MTok ($0.60 cached input), six times the standard $2/$10. OpenAI shows a promotional Ultrafast price of $6/$30 through 2027-02-28, which halves the cost shown (OpenAI pricing page, 2026-11-17). Run 2026-11-17."
+   },
+   {
+    "system": "GPT-6.3 Astra, Fast tier",
+    "provider": "OpenAI",
+    "accuracy": 0.7559729238878888,
+    "components": {
+     "area": 0.8186323919,
+     "stall": 0.770119713097,
+     "stripe": 0.6791666666666667
+    },
+    "cost": 1.1788558666666666,
+    "p50": 97528.5,
+    "excluded": false,
+    "frontierNote": "",
+    "notes": "All three jobs on the Fast tier (service_tier priority; requested and returned tier recorded per call); same prompt and reasoning effort as GPT-6 Astra. GPT-6.3 Astra has no Ultrafast tier, so Fast is its fastest setup. Price $16/$80 per MTok ($0.80 cached input), twice the standard $8/$40 (OpenAI pricing page, 2026-12-11). Run 2026-12-11."
    },
    {
     "system": "GPT-6.2 Astra, Ultrafast tier",
@@ -1445,7 +1499,7 @@
    "task": "stripe_lines",
    "judge": "claude-opus-5-5",
    "reference": "GPT-6 Astra",
-   "method": "No hand-traced stripe gold exists. Claude Opus 5.5 (effort high) saw the aerial photo and two blinded striping overlays of the same lot (cyan seen paint, magenta inferred paint), scored each for usability in a restripe quote and tallied its faults, and picked the one a contractor should trust. Every challenger try was paired with the GPT-6 Astra try of the same lot and number, in both A/B orders. 396 judgments, $21.71 of judge cost; 0 refused. Cost and latency columns are the striping system's own, not the judge's. Rows added later (Gemini 4 Carbon 2026-11-11, Gemini 4 Hydrogen 2026-11-12, GPT-6.2 Sol and GPT-6.2 Astra 2026-11-17): 126 more judgments by the same judge against the same GPT-6 Astra tries, $6.96; 0 refused; order agreement 79% over 63 pairs.",
+   "method": "No hand-traced stripe gold exists. Claude Opus 5.5 (effort high) saw the aerial photo and two blinded striping overlays of the same lot (cyan seen paint, magenta inferred paint), scored each for usability in a restripe quote and tallied its faults, and picked the one a contractor should trust. Every challenger try was paired with the GPT-6 Astra try of the same lot and number, in both A/B orders. 396 judgments, $21.71 of judge cost; 0 refused. Cost and latency columns are the striping system's own, not the judge's. Rows added later (Gemini 4 Carbon 2026-11-11, Gemini 4 Hydrogen 2026-11-12, GPT-6.2 Sol and GPT-6.2 Astra 2026-11-17, GPT-6.3 Astra 2026-12-11): 150 more judgments by the same judge against the same GPT-6 Astra tries, $8.30; 0 refused; order agreement 81% over 75 pairs.",
    "calibration": {
     "referenceSelfWinRate": 0.6666666666666666,
     "orderAgreement": 0.9494949494949495,
@@ -1773,6 +1827,22 @@
      "provider": "OpenAI"
     },
     {
+     "system": "GPT-6.3 Astra, Fast tier",
+     "note": "",
+     "lots": 6,
+     "comparisons": 24,
+     "winRateVsReference": 0.4791666666666667,
+     "meanUsability": 6.791666666666667,
+     "faults": {
+      "rowsMissedMean": 0.4583333333333333,
+      "linesWithoutPaintManyRate": 0,
+      "hatchingOutlineOrMissingRate": 0.05
+     },
+     "p50LatencyMs": 49996,
+     "meanCostUsd": 0.7073018666666666,
+     "provider": "OpenAI"
+    },
+    {
      "system": "Gemini 4 Hydrogen, 0-1000 grid",
      "note": "",
      "lots": 6,
@@ -1839,7 +1909,7 @@
   }
  ],
  "meta": {
-  "updated": "2026-11-18",
+  "updated": "2026-12-11",
   "setName": "Private test split v0",
   "setDescription": "4 hand-traced lot outlines, 5 hand-counted stall lots and 6 striping lots on Mapbox Satellite imagery (not redistributed). Each system tried each lot 2-3 times.",
   "cases": 9,
@@ -1852,7 +1922,7 @@
    2.3,
    11.3
   ],
-  "systems": 33,
+  "systems": 34,
   "providers": [
    "Anthropic",
    "Google",
