@@ -61,7 +61,7 @@
   const TASKS = {
     composite: {
       name: "Full takeoff", job: "all three jobs, 1 is perfect",
-      lead: (r) => r.accuracy.toFixed(2) + " of 1",
+      lead: (r) => r.accuracy.toFixed(2) + " of 1", gap: (a, b) => (a.accuracy - b.accuracy).toFixed(3), lotsKey: null,
       head: "outline + stalls + striping, 1 is perfect", y: "score",
       value: (r) => r.accuracy, fmt: (r) => r.accuracy.toFixed(2), max: () => 1,
       score: (r) => r.accuracy.toFixed(3),
@@ -76,7 +76,7 @@
     },
     area: {
       name: "Lot outline", job: "match with a hand trace (IoU), 1 is perfect",
-      lead: (r) => r.accuracy.toFixed(3) + " of 1",
+      lead: (r) => r.accuracy.toFixed(3) + " of 1", gap: (a, b) => (a.accuracy - b.accuracy).toFixed(3), lotsKey: "click_connected_polygon",
       head: "IoU with the hand trace, 1 is perfect", y: "IoU",
       value: (r) => r.accuracy, fmt: (r) => r.accuracy.toFixed(3), max: () => 1,
       score: (r) => r.accuracy.toFixed(3),
@@ -92,7 +92,7 @@
     },
     stall: {
       name: "Stall count", job: "miss vs. a hand count, lower is better",
-      lead: (r) => pct(r.meanErr, 1) + " off",
+      lead: (r) => pct(r.meanErr, 1) + " off", gap: (a, b) => ((b.meanErr - a.meanErr) * 100).toFixed(1) + " points", lotsKey: "stall_count",
       head: "mean miss vs. a hand count, lower is better", y: "count accuracy", asc: true,
       value: (r) => r.meanErr, fmt: (r) => pct(r.meanErr, 1), max: (rows) => Math.max(...rows.map((r) => r.meanErr)),
       score: (r) => pct(r.meanErr, 1) + " error",
@@ -106,7 +106,7 @@
     },
     stripe: {
       name: "Striping", job: "judged for a restripe quote, out of 10",
-      lead: (r) => r.usability.toFixed(1) + " / 10",
+      lead: (r) => r.usability.toFixed(1) + " / 10", gap: (a, b) => (a.usability - b.usability).toFixed(1), lotsKey: "stripe_lines",
       head: "judged usability for a restripe quote, 0 to 10", y: "usability / 10",
       value: (r) => r.usability, fmt: (r) => r.usability.toFixed(1), max: () => 10,
       score: (r) => r.usability.toFixed(1) + " / 10",
@@ -123,13 +123,18 @@
 
   // ---- Static text from the data -------------------------------------------
   const byTask = META.casesByTask || {};
-  const lots = (n, what) => `${n} ${what} lot${n === 1 ? "" : "s"}`;
+  const lots = (n, what) => `${n} ${what ? what + " " : ""}lot${n === 1 ? "" : "s"}`;
   // "claude-opus-5-5" -> "Claude Opus 5.5"; any other judge id is shown as given.
   const prettyModel = (id) => {
     const m = /^([a-z]+(?:-[a-z]+)*)-(\d+(?:-\d+)*)$/.exec(id || "");
     return m ? m[1].split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ") + " " + m[2].replace(/-/g, ".") : id || "";
   };
   const judgeName = judged ? prettyModel(judged.judge) : "";
+  // How far to trust the judge, from judged.calibration (same wording as the HTML report).
+  const cal = (judged && judged.calibration) || null;
+  const CAL = cal
+    ? `Judge check: ${REF} against its own second try won ${pct(cal.referenceSelfWinRate)} (a fair judge is near 50%), and the judge gave the same verdict in both orders on ${pct(cal.orderAgreement)} of ${cal.pairs} pairs.`
+    : "";
   const allSystems = new Set(Object.values(ROWS).flat().map((r) => modelOf(r.system)));
   const makers = (META.providers || []).slice();
   const andList = (xs) => (xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]);
@@ -143,7 +148,7 @@
   document.getElementById("leaders-date").textContent = date(META.updated);
   document.getElementById("board-sub").textContent = `Unofficial. ${META.cases} private lots, updated ${date(META.updated)}.`;
   document.getElementById("judge-text").textContent = judged
-    ? `Draw every stripe line, including faded paint. There are no hand-traced stripes yet, so ${judgeName} judges each drawing for a restripe quote against ${judged.reference}'s, blind and in both orders, from 0 to 10.`
+    ? `Draw every stripe line, including faded paint. There are no hand-traced stripes yet, so ${judgeName} judges each drawing for a restripe quote against ${judged.reference}'s, blind and in both orders, from 0 to 10. ${CAL}`
     : "";
   const WHAT = {
     composite: "Full takeoff is the mean of the three job scores, each scaled 0 to 1. Higher is better." +
@@ -151,7 +156,7 @@
     area: `IoU is how closely the model's outline matches a hand trace, from 0 to 1. Higher is better. ${lots(byTask.click_connected_polygon || 0, "outline")}.`,
     stall: `Error is how far the stall count misses a hand count, as a share of the true count. Lower is better. ${lots(byTask.stall_count || 0, "stall")}.`,
     stripe: judged
-      ? `Usability for a restripe quote, 0 to 10, judged blind by ${judgeName} against ${judged.reference}. Higher is better. ${lots(byTask.stripe_lines || 0, "striping")}.`
+      ? `Usability for a restripe quote, 0 to 10, judged blind by ${judgeName} against ${judged.reference}. Higher is better. ${lots(byTask.stripe_lines || 0, "striping")}. ${CAL}`
       : "",
   };
   const facts = [
@@ -188,10 +193,10 @@
       const cfg = TASKS[t], [a, b] = ranked(t);
       const setup = setupOf(a.system);
       return `<li><button type="button" data-task="${t}" aria-label="${esc(cfg.name)}: see every model">` +
-        `<span class="lj"><b>${esc(cfg.name)}</b><small>${esc(cfg.job)}</small></span>` +
+        `<span class="lj"><b>${esc(cfg.name)}</b><small>${esc(cfg.job)}; ${esc(cfg.lotsKey ? lots(byTask[cfg.lotsKey] || 0) : perJob ? perJob + " lots per job" : "")}</small></span>` +
         `<span class="lm"><i class="vdot" style="background:${color(a.provider)}"></i><b>${esc(modelOf(a.system))}</b>${refTag(t, a)}${setup ? `<small>${esc(setup)}</small>` : ""}</span>` +
         `<span class="ls"><b>${esc(cfg.lead(a))}</b><small>${esc(usd(a.cost))}${a.cost == null ? "" : " per lot"}</small></span>` +
-        (b ? `<span class="ln">Next: ${esc(modelOf(b.system))}, ${esc(cfg.lead(b))}, ${esc(usd(b.cost))}</span>` : "") +
+        (b ? `<span class="ln">Next: ${esc(modelOf(b.system))}${refTag(t, b)}, ${esc(cfg.lead(b))}, ${esc(usd(b.cost))} <em>(${esc(cfg.gap(a, b))} behind)</em></span>` : "") +
         `</button></li>`;
     }).join("");
     document.querySelectorAll("#lead-list button").forEach((el) => el.addEventListener("click", () => {
