@@ -36,7 +36,10 @@ def _perimeter(ring: list[list[float]]) -> float:
 
 
 def build_hero(out: Path) -> str:
-    """Crop the Justice ortho to the lot, write assets/hero.jpg and og.jpg, return the figure HTML."""
+    """Crop the Justice ortho to the lot, write assets/hero.jpg and og.jpg, return the figure HTML.
+
+    The caption and alt text are built from the case metadata (source, resolution, hand-traced area, islands).
+    """
 
     meta = json.loads((HERO_CASE / "metadata.json").read_text(encoding="utf-8"))
     gold = meta["gold"]
@@ -84,10 +87,18 @@ def build_hero(out: Path) -> str:
     <text x="{sbx + scale_px:.1f}" y="{sby - ch * 0.012:.1f}" font-size="{fs * 0.7:.1f}" text-anchor="middle">{scale_m} m</text>
   </g>
 </svg>"""
+    imagery = meta.get("imagery", {})
+    n_islands = len(cutouts)
+    caption = (
+        f"Justice, Illinois. {escape(imagery.get('source', 'Orthophoto'))}"
+        f"{', ' + escape(imagery['license']) if imagery.get('license') else ''}, {gsd * 100:.0f} cm per pixel."
+        f" Hand trace: {meta['referenceSquareFeet']:,.0f} sq ft of pavement, {n_islands} islands cut out."
+    )
     return (
         f'<div class="drawing" style="aspect-ratio:{cw}/{ch}">'
-        f'<img src="assets/hero.jpg" width="{cw}" height="{ch}" alt="Aerial photo of an office parking lot in Justice, Illinois, with its paved area outlined in yellow and 30 landscape islands outlined in white.">'
+        f'<img src="assets/hero.jpg" width="{cw}" height="{ch}" loading="lazy" alt="Aerial photo of an office parking lot in Justice, Illinois, with its paved area outlined in yellow and {n_islands} landscape islands outlined in white.">'
         f"{svg}</div>"
+        f"<figcaption>{caption}</figcaption>"
     )
 
 

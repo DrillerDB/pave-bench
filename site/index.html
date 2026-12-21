@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PaveBench: how well can AI measure a parking lot?</title>
-<meta name="description" content="PaveBench scores AI systems on paved-area takeoff, stall counting and striping from aerial imagery, with cost and time per lot.">
+<meta name="description" content="PaveBench scores AI models on three paving takeoff jobs from aerial photos: lot outline, stall count and striping, with the cost and time per lot.">
 <meta property="og:title" content="PaveBench">
-<meta property="og:description" content="How well can AI measure a parking lot? Accuracy, cost and speed for paved area, stall counts and striping.">
+<meta property="og:description" content="How well can AI measure a parking lot? Accuracy, cost and speed for lot outlines, stall counts and striping.">
 <meta property="og:image" content="https://pavebench.org/assets/og.jpg">
 <meta property="og:url" content="https://pavebench.org/">
 <meta name="twitter:card" content="summary_large_image">
@@ -34,15 +34,26 @@
 </header>
 
 <main>
-  <section class="hero wrap">
+  <section class="hero wrap" aria-labelledby="hero-h">
     <div class="hero-copy">
-      <h1>How well can AI measure a parking lot?</h1>
-      <p class="lede" id="lede"></p>
+      <p class="kicker">An open benchmark for paving takeoff</p>
+      <h1 id="hero-h">How well can AI measure a parking lot?</h1>
+      <p class="lede">PaveBench gives AI models an aerial photo of a real parking lot and scores three jobs an estimator does by hand: <b>trace the lot outline</b>, <b>count the stalls</b> and <b>draw the striping</b>. Every score comes with what the model cost and how long it took, per lot.</p>
+      <p class="status" id="status"></p>
+      <p class="caveat" id="caveat"></p>
+      <div class="cta">
+        <a class="btn primary" href="#leaderboard">Full leaderboard</a>
+        <a class="btn" href="#method">How it is scored</a>
+      </div>
     </div>
-    <figure class="sheet">
-      <!--HERO_FIGURE-->
-      <figcaption>Justice, Illinois. Cook County 2025 orthophoto, 15 cm per pixel.</figcaption>
-    </figure>
+    <aside class="leaders" aria-labelledby="leaders-h">
+      <div class="leaders-head">
+        <h2 id="leaders-h">Who leads each job</h2>
+        <span id="leaders-date"></span>
+      </div>
+      <ol class="lead-list" id="lead-list"></ol>
+      <p class="leaders-foot">Best setup of each model. Cost is the API list price per lot. Select a job to see every model.</p>
+    </aside>
   </section>
 
   <section class="board wrap" id="leaderboard" aria-labelledby="board-h">
@@ -57,39 +68,67 @@
       <button role="tab" id="tab-stripe" aria-controls="panel" aria-selected="false" data-task="stripe">Striping</button>
     </div>
     <div id="panel" role="tabpanel" aria-labelledby="tab-composite">
+      <p class="task-what" id="task-what"></p>
+      <ul class="legend" id="legend" aria-label="Colors by model maker"></ul>
       <div class="bars" id="bars"></div>
       <div class="chart-head">
-        <h3 id="chart-h">Score vs. cost</h3>
+        <div>
+          <h3 id="chart-h">Score vs. cost</h3>
+          <p class="chart-sub">Each dot is a model's best setup. The yellow line joins the setups nothing beats for less money.</p>
+        </div>
         <div class="seg" role="group" aria-label="Horizontal axis" id="seg-axis">
           <button data-axis="cost" aria-pressed="true">Cost</button>
           <button data-axis="time" aria-pressed="false">Time</button>
         </div>
       </div>
       <div class="chart-wrap" id="chart-wrap"><svg id="chart" role="img" aria-labelledby="chart-title"><title id="chart-title">Score against cost</title></svg></div>
-      <details class="all">
-        <summary id="all-sum">All setups</summary>
+      <details class="all" id="all">
+        <summary><span id="all-sum">All setups</span><span class="sum-hint">every prompt and tier, with notes</span></summary>
         <div class="table-scroll"><table class="lb" id="lb"></table></div>
+        <p class="table-note">On a phone, swipe the table sideways for more columns. Tap a column name to sort. "Frontier" marks a setup nothing beats for less money. "Off charts" marks a setup left out of the charts, with the reason in its note.</p>
       </details>
     </div>
   </section>
 
   <section class="method wrap" id="method" aria-labelledby="method-h">
     <div class="sec-head"><h2 id="method-h">Method</h2></div>
+    <div class="method-top">
+      <figure class="sheet">
+        <!--HERO_FIGURE-->
+      </figure>
+      <div class="method-intro">
+        <h3>What the model gets</h3>
+        <p>One top-down photo of a lot and a short prompt for the job. For the outline it also gets the point a user tapped. It answers with points in the photo's pixels, which we turn into areas and counts and compare with a person's work.</p>
+        <p>The public example here is open data you can rerun. The scored lots are private, so models cannot have trained on them.</p>
+        <ul class="doc-links">
+          <li><a href="https://github.com/DrillerDB/pave-bench/blob/main/docs/benchmark-card.md">Benchmark card</a></li>
+          <li><a href="https://github.com/DrillerDB/pave-bench/blob/main/docs/labeling-spec.md">How lots are hand-traced</a></li>
+          <li><a href="https://github.com/DrillerDB/pave-bench/blob/main/docs/imagery-policy.md">Imagery policy</a></li>
+          <li><a href="leaderboard.json">Raw results (JSON)</a></li>
+        </ul>
+      </div>
+    </div>
     <div class="task-grid">
       <article class="task">
         <svg viewBox="0 0 160 100" class="task-art" aria-hidden="true"><path d="M14 18 L118 10 L148 40 L140 90 L22 86 Z" class="ta-line"/><path d="M58 40 q14 -6 26 0 q-12 6 -26 0Z" class="ta-island"/><path d="M92 62 q12 -5 22 0 q-10 5 -22 0Z" class="ta-island"/><circle cx="78" cy="56" r="3.5" class="ta-dot"/></svg>
-        <h3>Lot outline</h3>
-        <p>Trace the paved area around a tapped point, islands cut out. Mean IoU with a hand trace; an invalid polygon scores 0.</p>
+        <div>
+          <h3>Lot outline</h3>
+          <p>Trace the paved area around a tapped point, with islands cut out. Scored by IoU, the overlap with a hand trace (1 is a perfect match). An invalid polygon scores 0.</p>
+        </div>
       </article>
       <article class="task">
         <svg viewBox="0 0 160 100" class="task-art" aria-hidden="true"><rect x="10" y="10" width="140" height="80" class="ta-line"/><path d="M10 50h140" class="ta-aisle"/><g class="ta-stalls"><path d="M30 10v22M50 10v22M70 10v22M90 10v22M110 10v22M130 10v22M30 90v-22M50 90v-22M70 90v-22M90 90v-22M110 90v-22M130 90v-22"/></g><g class="ta-dots"><circle cx="40" cy="22" r="3"/><circle cx="60" cy="22" r="3"/><circle cx="80" cy="22" r="3"/><circle cx="100" cy="22" r="3"/><circle cx="120" cy="22" r="3"/><circle cx="40" cy="78" r="3"/><circle cx="60" cy="78" r="3"/><circle cx="100" cy="78" r="3"/><circle cx="120" cy="78" r="3"/></g></svg>
-        <h3>Stall count</h3>
-        <p>Count the marked stalls. Mean error against a hand count. Setups that put stalls in the wrong spots are left off the charts.</p>
+        <div>
+          <h3>Stall count</h3>
+          <p>Mark every painted stall. Scored by how far the count misses a hand count. Setups that put stalls in the wrong spots are left off the charts.</p>
+        </div>
       </article>
       <article class="task">
         <svg viewBox="0 0 160 100" class="task-art" aria-hidden="true"><path d="M30 14v30M50 14v30M70 14v30M90 14v30M110 14v30M130 14v30M20 44h120" class="ta-paint"/><path d="M30 56v30M50 56v30M70 56v30" class="ta-paint"/><path d="M90 56v30M110 56v30" class="ta-hidden"/><path d="M118 58 l14 26 M126 58 l14 26 M134 58 l10 18" class="ta-paint"/></svg>
-        <h3>Striping</h3>
-        <p id="judge-text"></p>
+        <div>
+          <h3>Striping</h3>
+          <p id="judge-text"></p>
+        </div>
       </article>
     </div>
     <dl class="facts" id="facts"></dl>
@@ -112,7 +151,8 @@ cd pave-bench &amp;&amp; pip install -e .</code></pre></li>
     </ol>
   </section>
 
-  <section class="log wrap" aria-labelledby="log-h">
+  <div class="log-cite wrap">
+  <section class="log" aria-labelledby="log-h">
     <div class="sec-head"><h2 id="log-h">Changes</h2></div>
     <ul class="changes">
       <li><time datetime="2026-12-21">21 Dec 2026</time><p>Claude Opus 5.6 and Claude Sonnet 5.6, 6 setups. Opus 5.6 also at effort high.</p></li>
@@ -126,7 +166,7 @@ cd pave-bench &amp;&amp; pip install -e .</code></pre></li>
     </ul>
   </section>
 
-  <section class="cite wrap" aria-labelledby="cite-h">
+  <section class="cite" aria-labelledby="cite-h">
     <div class="sec-head"><h2 id="cite-h">Cite</h2></div>
     <pre class="bib"><code id="bib">@misc{pavebench2026,
   title  = {PaveBench: Accuracy, Cost and Speed of AI Pavement Takeoff},
@@ -136,6 +176,7 @@ cd pave-bench &amp;&amp; pip install -e .</code></pre></li>
 }</code></pre>
     <button class="btn small" id="copy-bib" type="button">Copy citation</button>
   </section>
+  </div>
 </main>
 
 <footer class="foot">

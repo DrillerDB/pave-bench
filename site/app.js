@@ -30,7 +30,7 @@
           system: s.system, provider: providerOf(s.system), excluded: false,
           accuracy: s.meanUsability / 10, usability: s.meanUsability, win: s.winRateVsReference,
           hatch: s.faults?.hatchingOutlineOrMissingRate, rowsMissed: s.faults?.rowsMissedMean,
-          cost: s.meanCostUsd, time: s.p50LatencyMs,
+          cost: s.meanCostUsd, time: s.p50LatencyMs, notes: s.note || "",
         }))
       : [],
   };
@@ -55,6 +55,8 @@
   const bar = (v, w) => `<span class="bar" style="width:${Math.round(v * w)}px"></span>`;
   const TASKS = {
     composite: {
+      name: "Full takeoff", job: "all three jobs together",
+      lead: (r) => r.accuracy.toFixed(2) + " of 1",
       head: "outline + stalls + striping, 1 is perfect", y: "score",
       value: (r) => r.accuracy, fmt: (r) => r.accuracy.toFixed(2), max: () => 1,
       score: (r) => r.accuracy.toFixed(3),
@@ -68,6 +70,8 @@
       ],
     },
     area: {
+      name: "Lot outline", job: "trace the paved area",
+      lead: (r) => "IoU " + r.accuracy.toFixed(3),
       head: "IoU with the hand trace, 1 is perfect", y: "IoU",
       value: (r) => r.accuracy, fmt: (r) => r.accuracy.toFixed(3), max: () => 1,
       score: (r) => r.accuracy.toFixed(3),
@@ -82,6 +86,8 @@
       ],
     },
     stall: {
+      name: "Stall count", job: "count the painted stalls",
+      lead: (r) => pct(r.meanErr, 1) + " off",
       head: "mean miss vs. a hand count, lower is better", y: "count accuracy", asc: true,
       value: (r) => r.meanErr, fmt: (r) => pct(r.meanErr, 1), max: (rows) => Math.max(...rows.map((r) => r.meanErr)),
       score: (r) => pct(r.meanErr, 1) + " error",
@@ -94,6 +100,8 @@
       ],
     },
     stripe: {
+      name: "Striping", job: "draw the stripes for a restripe quote",
+      lead: (r) => r.usability.toFixed(1) + " / 10",
       head: "judged usability for a restripe quote, 0 to 10", y: "usability / 10",
       value: (r) => r.usability, fmt: (r) => r.usability.toFixed(1), max: () => 10,
       score: (r) => r.usability.toFixed(1) + " / 10",
@@ -110,12 +118,34 @@
 
   // ---- Static text from the data -------------------------------------------
   const byTask = META.casesByTask || {};
-  document.getElementById("lede").textContent = `${META.systems} AI setups. Lot outline, stall count, striping.`;
+  const lots = (n, what) => `${n} ${what} lot${n === 1 ? "" : "s"}`;
+  // "claude-opus-5-5" -> "Claude Opus 5.5"; any other judge id is shown as given.
+  const prettyModel = (id) => {
+    const m = /^([a-z]+(?:-[a-z]+)*)-(\d+(?:-\d+)*)$/.exec(id || "");
+    return m ? m[1].split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ") + " " + m[2].replace(/-/g, ".") : id || "";
+  };
+  const judgeName = judged ? prettyModel(judged.judge) : "";
+  const allSystems = new Set(Object.values(ROWS).flat().map((r) => modelOf(r.system)));
+  const makers = (META.providers || []).slice();
+  const andList = (xs) => (xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]);
+  document.getElementById("status").textContent =
+    `${META.systems} setups of ${allSystems.size} models from ${andList(makers)}. Updated ${date(META.updated)}.`;
+  document.getElementById("caveat").innerHTML =
+    `<b>Unofficial results.</b> Scored on ${esc(META.cases)} private lots whose imagery is not redistributed. ` +
+    `Maintainers rerun a system on these lots before its result is official.`;
+  document.getElementById("leaders-date").textContent = date(META.updated);
   document.getElementById("board-sub").textContent = `Unofficial. ${META.cases} private lots, updated ${date(META.updated)}.`;
-  const judgeName = judged && judged.judge === "claude-opus-5-5" ? "Claude Opus 5.5" : judged ? judged.judge : "";
   document.getElementById("judge-text").textContent = judged
-    ? `No hand-traced stripes yet. ${judgeName} compares each drawing with ${judged.reference}'s, blind, in both orders.`
+    ? `Draw every stripe line, including faded paint. There are no hand-traced stripes yet, so ${judgeName} judges each drawing for a restripe quote against ${judged.reference}'s, blind and in both orders, from 0 to 10.`
     : "";
+  const WHAT = {
+    composite: "Full takeoff is the mean of the three job scores, each scaled 0 to 1. Higher is better.",
+    area: `IoU is how closely the model's outline matches a hand trace, from 0 to 1. Higher is better. ${lots(byTask.click_connected_polygon || 0, "outline")}.`,
+    stall: `Error is how far the stall count misses a hand count, as a share of the true count. Lower is better. ${lots(byTask.stall_count || 0, "stall")}.`,
+    stripe: judged
+      ? `Usability for a restripe quote, 0 to 10, judged blind by ${judgeName} against ${judged.reference}. Higher is better. ${lots(byTask.stripe_lines || 0, "striping")}.`
+      : "",
+  };
   const facts = [
     ["Full takeoff", "Mean of the three job scores, each 0 to 1."],
     ["Cost", "API list price per lot. Flat fee: a subscription tool."],
@@ -142,8 +172,33 @@
   }
   addEventListener("scroll", hideTip, { passive: true });
 
+  // ---- Leaders: the best model per job, and the next model --------------------
+  const ORDER = ["composite", "area", "stall", "stripe"];
+  const ranked = (t) => bestPerModel(ROWS[t]).sort((a, b) => (TASKS[t].asc ? 1 : -1) * (TASKS[t].value(a) - TASKS[t].value(b)));
+  function renderLeaders() {
+    document.getElementById("lead-list").innerHTML = ORDER.filter((t) => ROWS[t].length).map((t) => {
+      const cfg = TASKS[t], [a, b] = ranked(t);
+      const setup = setupOf(a.system);
+      return `<li><button type="button" data-task="${t}" aria-label="${esc(cfg.name)}: see every model">` +
+        `<span class="lj"><b>${esc(cfg.name)}</b><small>${esc(cfg.job)}</small></span>` +
+        `<span class="lm"><i class="vdot" style="background:${color(a.provider)}"></i><b>${esc(modelOf(a.system))}</b>${setup ? `<small>${esc(setup)}</small>` : ""}</span>` +
+        `<span class="ls"><b>${esc(cfg.lead(a))}</b><small>${esc(usd(a.cost))}${a.cost == null ? "" : " per lot"}</small></span>` +
+        (b ? `<span class="ln">Next: ${esc(modelOf(b.system))}, ${esc(cfg.lead(b))}, ${esc(usd(b.cost))}</span>` : "") +
+        `</button></li>`;
+    }).join("");
+    document.querySelectorAll("#lead-list button").forEach((el) => el.addEventListener("click", () => {
+      selectTask(el.dataset.task);
+      document.getElementById("leaderboard").scrollIntoView();
+    }));
+  }
+
   // ---- Bars ------------------------------------------------------------------
   let task = "composite";
+  function renderIntro() {
+    document.getElementById("task-what").textContent = WHAT[task];
+    const seen = [...new Set(ROWS[task].map((r) => r.provider))].sort();
+    document.getElementById("legend").innerHTML = seen.map((p) => `<li><i class="vdot" style="background:${color(p)}"></i>${esc(p === "Other" ? "Other" : p)}</li>`).join("");
+  }
   function renderBars() {
     const cfg = TASKS[task];
     const rows = bestPerModel(ROWS[task]).sort((a, b) => (cfg.asc ? 1 : -1) * (cfg.value(a) - cfg.value(b)));
@@ -292,12 +347,14 @@
     const cfg = TASKS[task];
     const all = ROWS[task];
     const front = new Set(pareto(all.filter((r) => !r.excluded), "cost").map((r) => r.system));
-    const ranked = [...all].sort((a, b) => b.accuracy - a.accuracy);
-    const rows = [...all].sort((a, b) => sortDir * (cfg.cols[sortCol][1](a) - cfg.cols[sortCol][1](b)) * -1 || b.accuracy - a.accuracy);
+    // Rank only the setups on the charts; an off-chart row keeps its place in the sort but shows no rank.
+    const ranked = all.filter((r) => !r.excluded).sort((a, b) => b.accuracy - a.accuracy);
+    // sortDir -1 = best first (each column's sort key is larger-is-better), the order the table opens in.
+    const rows = [...all].sort((a, b) => sortDir * (cfg.cols[sortCol][1](a) - cfg.cols[sortCol][1](b)) || b.accuracy - a.accuracy);
     const head = `<thead><tr><th scope="col">#</th><th scope="col">Setup</th>${cfg.cols.map((c, i) => `<th scope="col"><button type="button" data-col="${i}"${i === sortCol ? ` data-dir="${sortDir < 0 ? "↓" : "↑"}"` : ""}>${esc(c[0])}</button></th>`).join("")}</tr></thead>`;
     const body = rows.map((r) => {
-      const badge = front.has(r.system) ? '<span class="badge">frontier</span>' : r.excluded ? `<span class="badge off" title="${esc(r.frontierNote || "")}">off charts</span>` : "";
-      return `<tr><td class="rank">${ranked.indexOf(r) + 1}</td><td class="sys"><span class="vdot" style="background:${color(r.provider)}"></span><span class="sysname">${esc(r.system)}</span>${badge}</td>${cfg.cols.map((c) => `<td class="${c[3] && c[3](r) ? "bad" : ""}">${c[2](r)}</td>`).join("")}</tr>`;
+      const badge = front.has(r.system) ? '<span class="badge">frontier</span>' : r.excluded ? `<span class="badge off">off charts</span>` : "";
+      return `<tr><td class="rank">${r.excluded ? "–" : ranked.indexOf(r) + 1}</td><td class="sys"><span class="vdot" style="background:${color(r.provider)}"></span><span class="sysname">${esc(r.system)}</span>${badge}${r.excluded && r.frontierNote ? `<span class="note off">Off charts: ${esc(r.frontierNote)}</span>` : ""}${r.notes ? `<span class="note">${esc(r.notes)}</span>` : ""}</td>${cfg.cols.map((c) => `<td class="${c[3] && c[3](r) ? "bad" : ""}">${c[2](r)}</td>`).join("")}</tr>`;
     }).join("");
     const t = document.getElementById("lb");
     t.innerHTML = head + `<tbody>${body}</tbody>`;
@@ -310,13 +367,14 @@
   }
 
   // ---- Tabs ----------------------------------------------------------------------
-  document.querySelectorAll(".tabs [role=tab]").forEach((b) => b.addEventListener("click", () => {
-    task = b.dataset.task; sortCol = 0; sortDir = -1;
+  function selectTask(t) {
+    task = t; sortCol = 0; sortDir = -1;
     document.querySelectorAll(".tabs [role=tab]").forEach((x) => x.setAttribute("aria-selected", String(x.dataset.task === task)));
     document.getElementById("panel").setAttribute("aria-labelledby", "tab-" + task);
     render();
-  }));
-  function render() { hideTip(); renderBars(); renderChart(); renderTable(); }
+  }
+  document.querySelectorAll(".tabs [role=tab]").forEach((b) => b.addEventListener("click", () => selectTask(b.dataset.task)));
+  function render() { hideTip(); renderIntro(); renderBars(); renderChart(); renderTable(); }
 
   // ---- Citation ------------------------------------------------------------------
   document.getElementById("copy-bib").addEventListener("click", (e) => {
@@ -328,5 +386,16 @@
     });
   });
 
+  // ---- Draw the trace on the example photo when it scrolls into view ------------
+  const sheet = document.querySelector(".method .sheet");
+  if (sheet && "IntersectionObserver" in window) {
+    sheet.classList.add("anim");
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { sheet.classList.add("play"); io.disconnect(); }
+    }), { threshold: 0.35 });
+    io.observe(sheet);
+  }
+
+  renderLeaders();
   render();
 })();
