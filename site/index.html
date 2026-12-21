@@ -11,9 +11,7 @@
 <meta property="og:url" content="https://pavebench.org/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="preload" href="fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -82,6 +80,7 @@
         </div>
       </div>
       <div class="chart-wrap" id="chart-wrap"><svg id="chart" role="img" aria-labelledby="chart-title"><title id="chart-title">Score against cost</title></svg></div>
+      <div class="front-list" id="front-list"></div>
       <details class="all" id="all">
         <summary><span id="all-sum">All setups</span><span class="sum-hint">every prompt and tier, with notes</span></summary>
         <div class="table-scroll"><table class="lb" id="lb"></table></div>

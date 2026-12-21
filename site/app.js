@@ -21,6 +21,11 @@
 
   // ---- Rows per task -------------------------------------------------------
   const judged = (DATA.judged || [])[0] || null;
+  // The striping judge compares every drawing with one reference system's drawing. That system's striping score
+  // (and so its full-takeoff score) is measured against itself, so it is tagged wherever it is ranked.
+  const REF = judged ? judged.reference : null;
+  const isRef = (t, r) => REF && (t === "stripe" || t === "composite") && r.system === REF;
+  const refTag = (t, r) => (isRef(t, r) ? `<span class="ref-tag">${t === "stripe" ? "judge's reference" : "striping reference"}</span>` : "");
   const ROWS = {
     composite: (DATA.tasks.composite || []).map((r) => ({ ...r, time: r.p50 })),
     area: DATA.tasks.area.map((r) => ({ ...r, time: r.p50 })),
@@ -55,7 +60,7 @@
   const bar = (v, w) => `<span class="bar" style="width:${Math.round(v * w)}px"></span>`;
   const TASKS = {
     composite: {
-      name: "Full takeoff", job: "all three jobs together",
+      name: "Full takeoff", job: "all three jobs, 1 is perfect",
       lead: (r) => r.accuracy.toFixed(2) + " of 1",
       head: "outline + stalls + striping, 1 is perfect", y: "score",
       value: (r) => r.accuracy, fmt: (r) => r.accuracy.toFixed(2), max: () => 1,
@@ -70,8 +75,8 @@
       ],
     },
     area: {
-      name: "Lot outline", job: "trace the paved area",
-      lead: (r) => "IoU " + r.accuracy.toFixed(3),
+      name: "Lot outline", job: "match with a hand trace (IoU), 1 is perfect",
+      lead: (r) => r.accuracy.toFixed(3) + " of 1",
       head: "IoU with the hand trace, 1 is perfect", y: "IoU",
       value: (r) => r.accuracy, fmt: (r) => r.accuracy.toFixed(3), max: () => 1,
       score: (r) => r.accuracy.toFixed(3),
@@ -86,7 +91,7 @@
       ],
     },
     stall: {
-      name: "Stall count", job: "count the painted stalls",
+      name: "Stall count", job: "miss vs. a hand count, lower is better",
       lead: (r) => pct(r.meanErr, 1) + " off",
       head: "mean miss vs. a hand count, lower is better", y: "count accuracy", asc: true,
       value: (r) => r.meanErr, fmt: (r) => pct(r.meanErr, 1), max: (rows) => Math.max(...rows.map((r) => r.meanErr)),
@@ -100,7 +105,7 @@
       ],
     },
     stripe: {
-      name: "Striping", job: "draw the stripes for a restripe quote",
+      name: "Striping", job: "judged for a restripe quote, out of 10",
       lead: (r) => r.usability.toFixed(1) + " / 10",
       head: "judged usability for a restripe quote, 0 to 10", y: "usability / 10",
       value: (r) => r.usability, fmt: (r) => r.usability.toFixed(1), max: () => 10,
@@ -128,10 +133,12 @@
   const allSystems = new Set(Object.values(ROWS).flat().map((r) => modelOf(r.system)));
   const makers = (META.providers || []).slice();
   const andList = (xs) => (xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]);
+  const jobLots = Object.values(byTask).filter((n) => n > 0);
+  const perJob = jobLots.length ? (Math.min(...jobLots) === Math.max(...jobLots) ? `${Math.min(...jobLots)}` : `${Math.min(...jobLots)} to ${Math.max(...jobLots)}`) : "";
   document.getElementById("status").textContent =
     `${META.systems} setups of ${allSystems.size} models from ${andList(makers)}. Updated ${date(META.updated)}.`;
   document.getElementById("caveat").innerHTML =
-    `<b>Unofficial results.</b> Scored on ${esc(META.cases)} private lots whose imagery is not redistributed. ` +
+    `<b>Unofficial results.</b> Scored on ${esc(META.cases)} private lots whose imagery is not redistributed${perJob ? ` (each job uses ${perJob} of them)` : ""}. ` +
     `Maintainers rerun a system on these lots before its result is official.`;
   document.getElementById("leaders-date").textContent = date(META.updated);
   document.getElementById("board-sub").textContent = `Unofficial. ${META.cases} private lots, updated ${date(META.updated)}.`;
@@ -139,7 +146,8 @@
     ? `Draw every stripe line, including faded paint. There are no hand-traced stripes yet, so ${judgeName} judges each drawing for a restripe quote against ${judged.reference}'s, blind and in both orders, from 0 to 10.`
     : "";
   const WHAT = {
-    composite: "Full takeoff is the mean of the three job scores, each scaled 0 to 1. Higher is better.",
+    composite: "Full takeoff is the mean of the three job scores, each scaled 0 to 1. Higher is better." +
+      (REF ? ` Its striping part is judged against ${REF}, so ${REF}'s own striping is compared with itself.` : ""),
     area: `IoU is how closely the model's outline matches a hand trace, from 0 to 1. Higher is better. ${lots(byTask.click_connected_polygon || 0, "outline")}.`,
     stall: `Error is how far the stall count misses a hand count, as a share of the true count. Lower is better. ${lots(byTask.stall_count || 0, "stall")}.`,
     stripe: judged
@@ -181,7 +189,7 @@
       const setup = setupOf(a.system);
       return `<li><button type="button" data-task="${t}" aria-label="${esc(cfg.name)}: see every model">` +
         `<span class="lj"><b>${esc(cfg.name)}</b><small>${esc(cfg.job)}</small></span>` +
-        `<span class="lm"><i class="vdot" style="background:${color(a.provider)}"></i><b>${esc(modelOf(a.system))}</b>${setup ? `<small>${esc(setup)}</small>` : ""}</span>` +
+        `<span class="lm"><i class="vdot" style="background:${color(a.provider)}"></i><b>${esc(modelOf(a.system))}</b>${refTag(t, a)}${setup ? `<small>${esc(setup)}</small>` : ""}</span>` +
         `<span class="ls"><b>${esc(cfg.lead(a))}</b><small>${esc(usd(a.cost))}${a.cost == null ? "" : " per lot"}</small></span>` +
         (b ? `<span class="ln">Next: ${esc(modelOf(b.system))}, ${esc(cfg.lead(b))}, ${esc(usd(b.cost))}</span>` : "") +
         `</button></li>`;
@@ -205,7 +213,7 @@
     const max = cfg.max(rows);
     const el = document.getElementById("bars");
     el.innerHTML = `<div class="bars-head"><span></span><span>${esc(cfg.head)}</span><span>cost per lot</span></div>` + rows.map((r) =>
-      `<div class="bar-row" data-s="${esc(r.system)}"><span class="bn">${esc(modelOf(r.system))}</span>` +
+      `<div class="bar-row" data-s="${esc(r.system)}"><span class="bn">${esc(modelOf(r.system))}${refTag(task, r)}</span>` +
       `<span class="bt"><i style="width:${(78 * cfg.value(r) / max).toFixed(1)}%;background:${color(r.provider)}"></i><b>${esc(cfg.fmt(r))}</b></span>` +
       `<span class="bc">${esc(usd(r.cost))}</span></div>`).join("");
     bindTips(el, ".bar-row", (s) => rows.find((r) => r.system === s));
@@ -225,7 +233,7 @@
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.setAttribute("width", W); svg.setAttribute("height", H);
     document.getElementById("chart-h").textContent = `Score vs. ${axis === "cost" ? "cost" : "time"}`;
-    if (!rows.length) { svg.innerHTML = ""; return; }
+    if (!rows.length) { svg.innerHTML = ""; document.getElementById("front-list").innerHTML = ""; return; }
     const xs = rows.map((r) => r[key]);
     const lo = Math.min(...xs) / 1.8, hi = Math.max(...xs) * 1.8;
     const yMin = Math.max(0, Math.floor((Math.min(...rows.map((r) => r.accuracy)) - 0.05) * 10) / 10);
@@ -242,6 +250,11 @@
     g += `<text class="axl" x="${L + 6}" y="${T + 14}">${esc(TASKS[task].y)}</text>`;
     const front = pareto(rows, key);
     const on = new Set(front.map((r) => r.system));
+    // The same frontier as a list, so every point on the yellow line is named even where the chart has no room.
+    document.getElementById("front-list").innerHTML = front.length
+      ? `<p>Nothing scores higher for ${key === "cost" ? "less money" : "less time"}, ${key === "cost" ? "cheapest" : "fastest"} first:</p><ol>` +
+        front.map((r) => `<li><b>${esc(modelOf(r.system))}</b><span>${esc(TASKS[task].fmt(r))}, ${esc(key === "cost" ? usd(r.cost) : secs(r.time))}</span></li>`).join("") + "</ol>"
+      : "";
     const pts = front.map((r) => [sx(r[key]), sy(r.accuracy)]);
     if (pts.length > 1) {
       let d = "";
@@ -354,7 +367,7 @@
     const head = `<thead><tr><th scope="col">#</th><th scope="col">Setup</th>${cfg.cols.map((c, i) => `<th scope="col"><button type="button" data-col="${i}"${i === sortCol ? ` data-dir="${sortDir < 0 ? "↓" : "↑"}"` : ""}>${esc(c[0])}</button></th>`).join("")}</tr></thead>`;
     const body = rows.map((r) => {
       const badge = front.has(r.system) ? '<span class="badge">frontier</span>' : r.excluded ? `<span class="badge off">off charts</span>` : "";
-      return `<tr><td class="rank">${r.excluded ? "–" : ranked.indexOf(r) + 1}</td><td class="sys"><span class="vdot" style="background:${color(r.provider)}"></span><span class="sysname">${esc(r.system)}</span>${badge}${r.excluded && r.frontierNote ? `<span class="note off">Off charts: ${esc(r.frontierNote)}</span>` : ""}${r.notes ? `<span class="note">${esc(r.notes)}</span>` : ""}</td>${cfg.cols.map((c) => `<td class="${c[3] && c[3](r) ? "bad" : ""}">${c[2](r)}</td>`).join("")}</tr>`;
+      return `<tr><td class="rank">${r.excluded ? "–" : ranked.indexOf(r) + 1}</td><td class="sys"><span class="vdot" style="background:${color(r.provider)}"></span><span class="sysname">${esc(r.system)}</span>${refTag(task, r)}${badge}${r.excluded && r.frontierNote ? `<span class="note off">Off charts: ${esc(r.frontierNote)}</span>` : ""}${r.notes ? `<span class="note">${esc(r.notes)}</span>` : ""}</td>${cfg.cols.map((c) => `<td class="${c[3] && c[3](r) ? "bad" : ""}">${c[2](r)}</td>`).join("")}</tr>`;
     }).join("");
     const t = document.getElementById("lb");
     t.innerHTML = head + `<tbody>${body}</tbody>`;
@@ -363,7 +376,7 @@
       if (i === sortCol) sortDir = -sortDir; else { sortCol = i; sortDir = -1; }
       renderTable();
     }));
-    document.getElementById("all-sum").textContent = `All ${all.length} setups`;
+    document.getElementById("all-sum").textContent = `All ${all.length} ${cfg.name.toLowerCase()} setups`;
   }
 
   // ---- Tabs ----------------------------------------------------------------------

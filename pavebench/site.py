@@ -2,7 +2,7 @@
 
     python3 -m pavebench.cli build-site --results results/leaderboard.json --out _site
 
-Inputs: ``site/`` (index.html, style.css, app.js, content.json, canary.txt), the
+Inputs: ``site/`` (index.html, style.css, app.js, content.json, canary.txt, fonts/), the
 results bundle written by ``pavebench publish``, and the public Justice IL case for
 the hero drawing (public-domain Cook County orthophoto + hand trace).
 """
@@ -116,6 +116,7 @@ def build_site(results_path: str | Path, out_dir: str | Path) -> Path:
     (out / "index.html").write_text(html, encoding="utf-8")
     for name in ("style.css", "app.js"):
         shutil.copy(SITE / name, out / name)
+    shutil.copytree(SITE / "fonts", out / "fonts")
     (out / "assets" / "favicon.svg").write_text(FAVICON, encoding="utf-8")
     shutil.copy(results_path, out / "leaderboard.json")
     (out / "CNAME").write_text(DOMAIN + "\n", encoding="utf-8")
