@@ -326,6 +326,86 @@
     "excluded": false
    },
    {
+    "system": "Claude Opus 5.6, effort high",
+    "provider": "Anthropic",
+    "notes": "Full image resolution; structured output; effort high on all three jobs (stall counts included) and max_tokens 128,000. Otherwise the same as the Claude Opus 5.6 row. Run 2026-12-21.",
+    "frontierExclude": [],
+    "frontierNote": "",
+    "accuracy": 0.9037176449,
+    "passRate": 0.6666666666666666,
+    "attempts": 12,
+    "lots": 4,
+    "valid": 1.0,
+    "appValid": 1.0,
+    "medianAreaDelta": 0.028176083,
+    "p90AreaDelta": 0.08794101661123692,
+    "cutoutRecovery": 0.8851522378,
+    "p50": 36637.0,
+    "p95": 59058.0,
+    "cost": 0.113592,
+    "excluded": false
+   },
+   {
+    "system": "Claude Opus 5.6, effort high, image at 1568 px",
+    "provider": "Anthropic",
+    "notes": "Image downscaled to 1568 px long edge (answer scaled back); effort high on all three jobs and max_tokens 128,000. Run 2026-12-21.",
+    "frontierExclude": [],
+    "frontierNote": "",
+    "accuracy": 0.913612454,
+    "passRate": 0.75,
+    "attempts": 12,
+    "lots": 4,
+    "valid": 1.0,
+    "appValid": 1.0,
+    "medianAreaDelta": 0.0178454521,
+    "p90AreaDelta": 0.06362632420965372,
+    "cutoutRecovery": 0.5662815582,
+    "p50": 20851.5,
+    "p95": 44260.0,
+    "cost": 0.067101,
+    "excluded": false
+   },
+   {
+    "system": "Claude Opus 5.6",
+    "provider": "Anthropic",
+    "notes": "Full image resolution (Claude reads up to 2576 px and answers in real pixels); structured output; effort medium, low for stalls. Same adapter and settings as the Claude Opus 5.5 row. Price $4/$20 per MTok (Anthropic pricing page, read 2026-12-21). Run 2026-12-21.",
+    "frontierExclude": [],
+    "frontierNote": "",
+    "accuracy": 0.9068188786,
+    "passRate": 0.5833333333333334,
+    "attempts": 12,
+    "lots": 4,
+    "valid": 1.0,
+    "appValid": 1.0,
+    "medianAreaDelta": 0.0283392402,
+    "p90AreaDelta": 0.10768386372186699,
+    "cutoutRecovery": 0.797664953,
+    "p50": 28964.0,
+    "p95": 40742.0,
+    "cost": 0.084004,
+    "excluded": false
+   },
+   {
+    "system": "Claude Opus 5.6, image at 1568 px",
+    "provider": "Anthropic",
+    "notes": "Image downscaled to 1568 px long edge (answer scaled back); otherwise the same as the Claude Opus 5.6 row. Run 2026-12-21.",
+    "frontierExclude": [],
+    "frontierNote": "",
+    "accuracy": 0.8995860422,
+    "passRate": 0.5833333333333334,
+    "attempts": 12,
+    "lots": 4,
+    "valid": 1.0,
+    "appValid": 1.0,
+    "medianAreaDelta": 0.0193276255,
+    "p90AreaDelta": 0.06954045216969572,
+    "cutoutRecovery": 0.7089165745,
+    "p50": 17716.0,
+    "p95": 22609.0,
+    "cost": 0.049146,
+    "excluded": false
+   },
+   {
     "system": "Claude Sonnet 5.5",
     "provider": "Anthropic",
     "notes": "Full image resolution (Claude reads up to 2576 px and answers in real pixels); structured output; effort medium, low for stalls.",
@@ -363,6 +443,46 @@
     "p50": 5177.5,
     "p95": 7528.0,
     "cost": 0.011282,
+    "excluded": false
+   },
+   {
+    "system": "Claude Sonnet 5.6",
+    "provider": "Anthropic",
+    "notes": "Full image resolution (Claude reads up to 2576 px and answers in real pixels); structured output; effort medium, low for stalls. Same adapter and settings as the Claude Sonnet 5.5 row. Price $2/$10 per MTok (Anthropic pricing page, read 2026-12-21). Run 2026-12-21.",
+    "frontierExclude": [],
+    "frontierNote": "",
+    "accuracy": 0.8395220384,
+    "passRate": 0.5833333333333334,
+    "attempts": 12,
+    "lots": 4,
+    "valid": 0.9166666666666666,
+    "appValid": 0.916667,
+    "medianAreaDelta": 0.031408674,
+    "p90AreaDelta": 0.05951791820529722,
+    "cutoutRecovery": 0.8078043621,
+    "p50": 22408.0,
+    "p95": 40086.0,
+    "cost": 0.047314,
+    "excluded": false
+   },
+   {
+    "system": "Claude Sonnet 5.6, image at 1568 px",
+    "provider": "Anthropic",
+    "notes": "Image downscaled to 1568 px long edge (answer scaled back); otherwise the same as the Claude Sonnet 5.6 row. Run 2026-12-21.",
+    "frontierExclude": [],
+    "frontierNote": "",
+    "accuracy": 0.9015522527,
+    "passRate": 0.5,
+    "attempts": 12,
+    "lots": 4,
+    "valid": 1.0,
+    "appValid": 1.0,
+    "medianAreaDelta": 0.0246718469,
+    "p90AreaDelta": 0.06534779261537468,
+    "cutoutRecovery": 0.6239872145,
+    "p50": 23667.5,
+    "p95": 37106.0,
+    "cost": 0.03854,
     "excluded": false
    },
    {
@@ -876,6 +996,82 @@
     "excluded": false
    },
    {
+    "system": "Claude Opus 5.6, effort high",
+    "provider": "Anthropic",
+    "notes": "Full image resolution; structured output; effort high on all three jobs (stall counts included) and max_tokens 128,000. Otherwise the same as the Claude Opus 5.6 row. Run 2026-12-21.",
+    "frontierExclude": [],
+    "frontierNote": "",
+    "accuracy": 0.862283439043,
+    "passRate": 0.4,
+    "attempts": 15,
+    "lots": 5,
+    "meanErr": 0.137716560957,
+    "medianErr": 0.12328767123300001,
+    "p90Err": 0.3387096774193548,
+    "appValid": 1.0,
+    "p50": 54434.0,
+    "p95": 112408.0,
+    "cost": 0.200805,
+    "excluded": false
+   },
+   {
+    "system": "Claude Opus 5.6, effort high, image at 1568 px",
+    "provider": "Anthropic",
+    "notes": "Image downscaled to 1568 px long edge (answer scaled back); effort high on all three jobs and max_tokens 128,000. Run 2026-12-21.",
+    "frontierExclude": [],
+    "frontierNote": "",
+    "accuracy": 0.751092380139,
+    "passRate": 0.4666666666666667,
+    "attempts": 15,
+    "lots": 5,
+    "meanErr": 0.248907619861,
+    "medianErr": 0.10958904109600001,
+    "p90Err": 0.8790322580645161,
+    "appValid": 1.0,
+    "p50": 44981.0,
+    "p95": 114046.0,
+    "cost": 0.177114,
+    "excluded": false
+   },
+   {
+    "system": "Claude Opus 5.6",
+    "provider": "Anthropic",
+    "notes": "Full image resolution (Claude reads up to 2576 px and answers in real pixels); structured output; effort medium, low for stalls. Same adapter and settings as the Claude Opus 5.5 row. Price $4/$20 per MTok (Anthropic pricing page, read 2026-12-21). Run 2026-12-21.",
+    "frontierExclude": [],
+    "frontierNote": "",
+    "accuracy": 0.87042377541,
+    "passRate": 0.4,
+    "attempts": 15,
+    "lots": 5,
+    "meanErr": 0.12957622458999998,
+    "medianErr": 0.12328767123300001,
+    "p90Err": 0.3548387096774194,
+    "appValid": 1.0,
+    "p50": 45500.0,
+    "p95": 93923.0,
+    "cost": 0.170137,
+    "excluded": false
+   },
+   {
+    "system": "Claude Opus 5.6, image at 1568 px",
+    "provider": "Anthropic",
+    "notes": "Image downscaled to 1568 px long edge (answer scaled back); otherwise the same as the Claude Opus 5.6 row. Run 2026-12-21.",
+    "frontierExclude": [],
+    "frontierNote": "",
+    "accuracy": 0.778927552528,
+    "passRate": 0.4,
+    "attempts": 15,
+    "lots": 5,
+    "meanErr": 0.221072447472,
+    "medianErr": 0.13698630137,
+    "p90Err": 0.8387096774193549,
+    "appValid": 1.0,
+    "p50": 39201.0,
+    "p95": 102074.0,
+    "cost": 0.156792,
+    "excluded": false
+   },
+   {
     "system": "Claude Sonnet 5.5",
     "provider": "Anthropic",
     "notes": "Full image resolution (Claude reads up to 2576 px and answers in real pixels); structured output; effort medium, low for stalls.",
@@ -911,6 +1107,44 @@
     "p50": 5525.0,
     "p95": 10348.0,
     "cost": 0.016247,
+    "excluded": false
+   },
+   {
+    "system": "Claude Sonnet 5.6",
+    "provider": "Anthropic",
+    "notes": "Full image resolution (Claude reads up to 2576 px and answers in real pixels); structured output; effort medium, low for stalls. Same adapter and settings as the Claude Sonnet 5.5 row. Price $2/$10 per MTok (Anthropic pricing page, read 2026-12-21). Run 2026-12-21.",
+    "frontierExclude": [],
+    "frontierNote": "",
+    "accuracy": 0.893028336116,
+    "passRate": 0.4666666666666667,
+    "attempts": 15,
+    "lots": 5,
+    "meanErr": 0.10697166388399999,
+    "medianErr": 0.116935483871,
+    "p90Err": 0.19642857142857142,
+    "appValid": 1.0,
+    "p50": 34838.0,
+    "p95": 54513.0,
+    "cost": 0.080481,
+    "excluded": false
+   },
+   {
+    "system": "Claude Sonnet 5.6, image at 1568 px",
+    "provider": "Anthropic",
+    "notes": "Image downscaled to 1568 px long edge (answer scaled back); otherwise the same as the Claude Sonnet 5.6 row. Run 2026-12-21.",
+    "frontierExclude": [],
+    "frontierNote": "",
+    "accuracy": 0.831207351692,
+    "passRate": 0.4,
+    "attempts": 15,
+    "lots": 5,
+    "meanErr": 0.168792648308,
+    "medianErr": 0.150684931507,
+    "p90Err": 0.4838709677419355,
+    "appValid": 1.0,
+    "p50": 32761.0,
+    "p95": 62722.0,
+    "cost": 0.074895,
     "excluded": false
    },
    {
@@ -1176,6 +1410,96 @@
     "excluded": false,
     "frontierNote": "",
     "notes": "Reference system for the judged task. Priority tier; reasoning effort medium (low for stall counts)."
+   },
+   {
+    "system": "Claude Opus 5.6, effort high",
+    "provider": "Anthropic",
+    "accuracy": 0.8081114724254443,
+    "components": {
+     "area": 0.9037176449,
+     "stall": 0.862283439043,
+     "stripe": 0.6583333333333333
+    },
+    "cost": 0.6870996666666667,
+    "p50": 232097.0,
+    "excluded": false,
+    "frontierNote": "",
+    "notes": "Full image resolution; structured output; effort high on all three jobs (stall counts included) and max_tokens 128,000. Otherwise the same as the Claude Opus 5.6 row. Run 2026-12-21."
+   },
+   {
+    "system": "Claude Opus 5.6",
+    "provider": "Anthropic",
+    "accuracy": 0.8049142180033333,
+    "components": {
+     "area": 0.9068188786,
+     "stall": 0.87042377541,
+     "stripe": 0.6375
+    },
+    "cost": 0.5750453333333334,
+    "p50": 184206.0,
+    "excluded": false,
+    "frontierNote": "",
+    "notes": "Full image resolution (Claude reads up to 2576 px and answers in real pixels); structured output; effort medium, low for stalls. Same adapter and settings as the Claude Opus 5.5 row. Price $4/$20 per MTok (Anthropic pricing page, read 2026-12-21). Run 2026-12-21."
+   },
+   {
+    "system": "Claude Opus 5.6, image at 1568 px",
+    "provider": "Anthropic",
+    "accuracy": 0.7928378649093333,
+    "components": {
+     "area": 0.8995860422,
+     "stall": 0.778927552528,
+     "stripe": 0.7
+    },
+    "cost": 0.47699766666666665,
+    "p50": 149511.0,
+    "excluded": false,
+    "frontierNote": "",
+    "notes": "Image downscaled to 1568 px long edge (answer scaled back); otherwise the same as the Claude Opus 5.6 row. Run 2026-12-21."
+   },
+   {
+    "system": "Claude Opus 5.6, effort high, image at 1568 px",
+    "provider": "Anthropic",
+    "accuracy": 0.7812905002685555,
+    "components": {
+     "area": 0.913612454,
+     "stall": 0.751092380139,
+     "stripe": 0.6791666666666667
+    },
+    "cost": 0.5611996666666667,
+    "p50": 181970.5,
+    "excluded": false,
+    "frontierNote": "",
+    "notes": "Image downscaled to 1568 px long edge (answer scaled back); effort high on all three jobs and max_tokens 128,000. Run 2026-12-21."
+   },
+   {
+    "system": "Claude Sonnet 5.6, image at 1568 px",
+    "provider": "Anthropic",
+    "accuracy": 0.7761976459084443,
+    "components": {
+     "area": 0.9015522527,
+     "stall": 0.831207351692,
+     "stripe": 0.5958333333333333
+    },
+    "cost": 0.25540399999999996,
+    "p50": 124758.5,
+    "excluded": false,
+    "frontierNote": "",
+    "notes": "Image downscaled to 1568 px long edge (answer scaled back); otherwise the same as the Claude Sonnet 5.6 row. Run 2026-12-21."
+   },
+   {
+    "system": "Claude Sonnet 5.6",
+    "provider": "Anthropic",
+    "accuracy": 0.767794569283111,
+    "components": {
+     "area": 0.8395220384,
+     "stall": 0.893028336116,
+     "stripe": 0.5708333333333333
+    },
+    "cost": 0.3009213333333334,
+    "p50": 150851.0,
+    "excluded": false,
+    "frontierNote": "",
+    "notes": "Full image resolution (Claude reads up to 2576 px and answers in real pixels); structured output; effort medium, low for stalls. Same adapter and settings as the Claude Sonnet 5.5 row. Price $2/$10 per MTok (Anthropic pricing page, read 2026-12-21). Run 2026-12-21."
    },
    {
     "system": "GPT-6.2 Sol, Ultrafast tier",
@@ -1499,7 +1823,7 @@
    "task": "stripe_lines",
    "judge": "claude-opus-5-5",
    "reference": "GPT-6 Astra",
-   "method": "No hand-traced stripe gold exists. Claude Opus 5.5 (effort high) saw the aerial photo and two blinded striping overlays of the same lot (cyan seen paint, magenta inferred paint), scored each for usability in a restripe quote and tallied its faults, and picked the one a contractor should trust. Every challenger try was paired with the GPT-6 Astra try of the same lot and number, in both A/B orders. 396 judgments, $21.71 of judge cost; 0 refused. Cost and latency columns are the striping system's own, not the judge's. Rows added later (Gemini 4 Carbon 2026-11-11, Gemini 4 Hydrogen 2026-11-12, GPT-6.2 Sol and GPT-6.2 Astra 2026-11-17, GPT-6.3 Astra 2026-12-11): 150 more judgments by the same judge against the same GPT-6 Astra tries, $8.30; 0 refused; order agreement 81% over 75 pairs.",
+   "method": "No hand-traced stripe gold exists. Claude Opus 5.5 (effort high) saw the aerial photo and two blinded striping overlays of the same lot (cyan seen paint, magenta inferred paint), scored each for usability in a restripe quote and tallied its faults, and picked the one a contractor should trust. Every challenger try was paired with the GPT-6 Astra try of the same lot and number, in both A/B orders. 396 judgments, $21.71 of judge cost; 0 refused. Cost and latency columns are the striping system's own, not the judge's. Rows added later (Gemini 4 Carbon 2026-11-11, Gemini 4 Hydrogen 2026-11-12, GPT-6.2 Sol and GPT-6.2 Astra 2026-11-17, GPT-6.3 Astra 2026-12-11, Claude Opus 5.6 and Claude Sonnet 5.6 2026-12-21): 294 more judgments by the same judge against the same GPT-6 Astra tries, $16.33; 0 refused; order agreement 77% over 147 pairs.",
    "calibration": {
     "referenceSelfWinRate": 0.6666666666666666,
     "orderAgreement": 0.9494949494949495,
@@ -1683,6 +2007,70 @@
      "provider": "Anthropic"
     },
     {
+     "system": "Claude Opus 5.6, effort high, image at 1568 px",
+     "note": "Same vendor as the judge (Claude Opus 5.5). No Gemini 4 Argon cross-check: on 2026-12-21 it hit its thinking limit without a verdict on 9 of its first 20 pairs, so it was stopped.",
+     "lots": 6,
+     "comparisons": 24,
+     "winRateVsReference": 0.4583333333333333,
+     "meanUsability": 6.791666666666667,
+     "faults": {
+      "rowsMissedMean": 0,
+      "linesWithoutPaintManyRate": 0.041666666666666664,
+      "hatchingOutlineOrMissingRate": 0
+     },
+     "p50LatencyMs": 116138,
+     "meanCostUsd": 0.3169846666666667,
+     "provider": "Anthropic"
+    },
+    {
+     "system": "Claude Opus 5.6, effort high",
+     "note": "Same vendor as the judge (Claude Opus 5.5). No Gemini 4 Argon cross-check: on 2026-12-21 it hit its thinking limit without a verdict on 9 of its first 20 pairs, so it was stopped.",
+     "lots": 6,
+     "comparisons": 24,
+     "winRateVsReference": 0.4166666666666667,
+     "meanUsability": 6.583333333333333,
+     "faults": {
+      "rowsMissedMean": 0.08333333333333333,
+      "linesWithoutPaintManyRate": 0.041666666666666664,
+      "hatchingOutlineOrMissingRate": 0
+     },
+     "p50LatencyMs": 141026,
+     "meanCostUsd": 0.3727026666666666,
+     "provider": "Anthropic"
+    },
+    {
+     "system": "Claude Opus 5.6",
+     "note": "Same vendor as the judge (Claude Opus 5.5). No Gemini 4 Argon cross-check: on 2026-12-21 it hit its thinking limit without a verdict on 9 of its first 20 pairs, so it was stopped.",
+     "lots": 6,
+     "comparisons": 24,
+     "winRateVsReference": 0.4166666666666667,
+     "meanUsability": 6.375,
+     "faults": {
+      "rowsMissedMean": 0.08333333333333333,
+      "linesWithoutPaintManyRate": 0.08333333333333333,
+      "hatchingOutlineOrMissingRate": 0
+     },
+     "p50LatencyMs": 109742,
+     "meanCostUsd": 0.3209043333333334,
+     "provider": "Anthropic"
+    },
+    {
+     "system": "Claude Opus 5.6, image at 1568 px",
+     "note": "Same vendor as the judge (Claude Opus 5.5). No Gemini 4 Argon cross-check: on 2026-12-21 it hit its thinking limit without a verdict on 9 of its first 20 pairs, so it was stopped.",
+     "lots": 6,
+     "comparisons": 24,
+     "winRateVsReference": 0.6041666666666666,
+     "meanUsability": 7,
+     "faults": {
+      "rowsMissedMean": 0.041666666666666664,
+      "linesWithoutPaintManyRate": 0.041666666666666664,
+      "hatchingOutlineOrMissingRate": 0
+     },
+     "p50LatencyMs": 92594,
+     "meanCostUsd": 0.27105966666666664,
+     "provider": "Anthropic"
+    },
+    {
      "system": "Claude Sonnet 5.5",
      "note": "Same vendor as the judge (Claude Opus 5.5). Gemini 4 Argon re-judged its 22 pairs and agreed on 100%. 1 try returned no stripes (scored as losses, usability 0).",
      "lots": 6,
@@ -1712,6 +2100,38 @@
      },
      "p50LatencyMs": 5108,
      "meanCostUsd": 0.018686666666666667,
+     "provider": "Anthropic"
+    },
+    {
+     "system": "Claude Sonnet 5.6",
+     "note": "Same vendor as the judge (Claude Opus 5.5). No Gemini 4 Argon cross-check: on 2026-12-21 it hit its thinking limit without a verdict on 9 of its first 20 pairs, so it was stopped.",
+     "lots": 6,
+     "comparisons": 24,
+     "winRateVsReference": 0.2916666666666667,
+     "meanUsability": 5.708333333333333,
+     "faults": {
+      "rowsMissedMean": 0.6666666666666666,
+      "linesWithoutPaintManyRate": 0.125,
+      "hatchingOutlineOrMissingRate": 0
+     },
+     "p50LatencyMs": 93605,
+     "meanCostUsd": 0.17312633333333335,
+     "provider": "Anthropic"
+    },
+    {
+     "system": "Claude Sonnet 5.6, image at 1568 px",
+     "note": "Same vendor as the judge (Claude Opus 5.5). No Gemini 4 Argon cross-check: on 2026-12-21 it hit its thinking limit without a verdict on 9 of its first 20 pairs, so it was stopped.",
+     "lots": 6,
+     "comparisons": 24,
+     "winRateVsReference": 0.3541666666666667,
+     "meanUsability": 5.958333333333333,
+     "faults": {
+      "rowsMissedMean": 1.2916666666666667,
+      "linesWithoutPaintManyRate": 0,
+      "hatchingOutlineOrMissingRate": 0.1
+     },
+     "p50LatencyMs": 68330,
+     "meanCostUsd": 0.14196899999999998,
      "provider": "Anthropic"
     },
     {
@@ -1909,7 +2329,7 @@
   }
  ],
  "meta": {
-  "updated": "2026-12-11",
+  "updated": "2026-12-21",
   "setName": "Private test split v0",
   "setDescription": "4 hand-traced lot outlines, 5 hand-counted stall lots and 6 striping lots on Mapbox Satellite imagery (not redistributed). Each system tried each lot 2-3 times.",
   "cases": 9,
@@ -1922,7 +2342,7 @@
    2.3,
    11.3
   ],
-  "systems": 34,
+  "systems": 40,
   "providers": [
    "Anthropic",
    "Google",
