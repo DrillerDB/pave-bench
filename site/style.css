@@ -247,12 +247,11 @@ details.all .table-scroll { margin-top: 10px; }
 .tip { position: fixed; z-index: 30; pointer-events: none; background: var(--ink); color: var(--sheet); padding: 9px 11px; border-radius: 3px; font-size: 0.82rem; line-height: 1.45; max-width: 300px; }
 
 /* Method: the public example and the three jobs */
-.method-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; margin-bottom: clamp(28px, 4vw, 48px); }
-.method-top .sheet { max-width: 560px; }
+.method-top { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; margin-bottom: clamp(28px, 4vw, 48px); }
 .method-intro { display: grid; gap: 12px; align-content: start; max-width: 34em; }
 .method-intro h3 { font-size: 1.3rem; font-weight: 800; }
 .method-intro p { color: var(--ink-2); }
-.doc-links { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.doc-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; }
 .doc-links a { font-weight: 600; }
 .doc-links a::after { content: " \2192"; color: var(--paint-ink); }
 @media (max-width: 860px) { .method-top { grid-template-columns: minmax(0, 1fr); } }
@@ -323,12 +322,22 @@ p code, li > p code { background: color-mix(in srgb, var(--ink) 8%, transparent)
 .canary { font-family: var(--mono); font-size: 0.78rem; overflow-wrap: anywhere; }
 
 @media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); } }
+/* Variant B: headline and intro across the top, then the traced photo beside the leaders. */
+.hero-b { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); grid-template-areas: "title text" "photo leaders"; row-gap: clamp(20px, 2.4vw, 32px); padding-top: clamp(24px, 3.5vw, 44px); }
+.hero-b h1 { font-size: clamp(2.3rem, 4.2vw, 3.6rem); }
+.hero-b .hero-title { grid-area: title; } .hero-b .hero-text { grid-area: text; padding-top: 26px; }
+.hero-b .hero-photo { grid-area: photo; } .hero-b .leaders { grid-area: leaders; }
+.hero-b .lede { margin-top: 0; }
+.hero-b .status { margin-top: 12px; }
+.photo-label { font-size: 0.85rem; line-height: 1.4; color: var(--ink-2); padding: 2px 4px 10px; }
 @media (max-width: 900px) {
-  /* On narrow screens the leaders follow the lede, before the caveat and buttons. */
-  .hero { gap: 0; }
-  .hero-copy { display: contents; }
-  .kicker { order: 1; } .hero h1 { order: 2; } .lede { order: 3; }
+  /* On narrow screens: headline, intro, leaders, then the photo, then the caveat. */
+  .hero-b { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; row-gap: 0; }
+  .hero-b .hero-title, .hero-b .hero-text { display: contents; }
+  .hero-b .hero-title, .hero-b .hero-text, .hero-b .hero-photo, .hero-b .leaders { grid-area: auto; }
+  .kicker { order: 1; } .hero h1 { order: 2; } .hero-b .lede { order: 3; margin-top: 18px; }
   .leaders { order: 4; margin-top: 22px; }
-  .status { order: 5; } .caveat { order: 6; } .cta { order: 7; }
+  .hero-photo { order: 5; margin-top: 18px; }
+  .caveat { order: 6; } .status { order: 7; }
 }
 @media (max-width: 560px) { body { font-size: 16px; } section { padding-block: 32px; } }

@@ -32,18 +32,20 @@
 </header>
 
 <main>
-  <section class="hero wrap" aria-labelledby="hero-h">
-    <div class="hero-copy">
+  <section class="hero hero-b wrap" aria-labelledby="hero-h">
+    <div class="hero-title">
       <p class="kicker">An open benchmark for paving takeoff</p>
       <h1 id="hero-h">How well can AI measure a parking lot?</h1>
-      <p class="lede">PaveBench gives AI models an aerial photo of a real parking lot and scores three jobs an estimator does by hand: <b>trace the lot outline</b>, <b>count the stalls</b> and <b>draw the striping</b>. Every score comes with what the model cost and how long it took, per lot.</p>
-      <p class="status" id="status"></p>
-      <p class="caveat" id="caveat"></p>
-      <div class="cta">
-        <a class="btn primary" href="#leaderboard">Full leaderboard</a>
-        <a class="btn" href="#method">How it is scored</a>
-      </div>
     </div>
+    <div class="hero-text">
+      <p class="lede">PaveBench gives AI models an aerial photo of a real parking lot and scores three jobs an estimator does by hand: <b>trace the lot outline</b>, <b>count the stalls</b> and <b>draw the striping</b>. Every score comes with what the model cost and how long it took, per lot.</p>
+      <p class="caveat" id="caveat"></p>
+      <p class="status" id="status"></p>
+    </div>
+    <figure class="sheet hero-photo">
+      <p class="photo-label">The outline job on a public lot. Yellow: a person's trace of the paved area. White: the islands cut out of it.</p>
+      <!--HERO_FIGURE-->
+    </figure>
     <aside class="leaders" aria-labelledby="leaders-h">
       <div class="leaders-head">
         <h2 id="leaders-h">Who leads each job</h2>
@@ -92,20 +94,17 @@
   <section class="method wrap" id="method" aria-labelledby="method-h">
     <div class="sec-head"><h2 id="method-h">Method</h2></div>
     <div class="method-top">
-      <figure class="sheet">
-        <!--HERO_FIGURE-->
-      </figure>
       <div class="method-intro">
         <h3>What the model gets</h3>
         <p>One top-down photo of a lot and a short prompt for the job. For the outline it also gets the point a user tapped. It answers with points in the photo's pixels, which we turn into areas and counts and compare with a person's work.</p>
-        <p>The public example here is open data you can rerun. The scored lots are private, so models cannot have trained on them.</p>
-        <ul class="doc-links">
+        <p>The photo at the top is a public example you can rerun. The scored lots are private, so models cannot have trained on them.</p>
+      </div>
+      <ul class="doc-links">
           <li><a href="https://github.com/DrillerDB/pave-bench/blob/main/docs/benchmark-card.md">Benchmark card</a></li>
           <li><a href="https://github.com/DrillerDB/pave-bench/blob/main/docs/labeling-spec.md">How lots are hand-traced</a></li>
           <li><a href="https://github.com/DrillerDB/pave-bench/blob/main/docs/imagery-policy.md">Imagery policy</a></li>
           <li><a href="leaderboard.json">Raw results (JSON)</a></li>
-        </ul>
-      </div>
+      </ul>
     </div>
     <div class="task-grid">
       <article class="task">

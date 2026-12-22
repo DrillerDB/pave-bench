@@ -96,7 +96,7 @@ def build_hero(out: Path) -> str:
     )
     return (
         f'<div class="drawing" style="aspect-ratio:{cw}/{ch}">'
-        f'<img src="assets/hero.jpg" width="{cw}" height="{ch}" loading="lazy" alt="Aerial photo of an office parking lot in Justice, Illinois, with its paved area outlined in yellow and {n_islands} landscape islands outlined in white.">'
+        f'<img src="assets/hero.jpg" width="{cw}" height="{ch}" alt="Aerial photo of an office parking lot in Justice, Illinois, with its paved area outlined in yellow and {n_islands} landscape islands outlined in white.">'
         f"{svg}</div>"
         f"<figcaption>{caption}</figcaption>"
     )

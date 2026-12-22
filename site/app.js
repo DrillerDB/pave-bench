@@ -405,7 +405,7 @@
   });
 
   // ---- Draw the trace on the example photo when it scrolls into view ------------
-  const sheet = document.querySelector(".method .sheet");
+  const sheet = document.querySelector(".hero-photo");
   if (sheet && "IntersectionObserver" in window) {
     sheet.classList.add("anim");
     const io = new IntersectionObserver((es) => es.forEach((e) => {
